@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087a4b"><meta name="description" content="Llangennech & Bryn community litter-picking reports and map">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>L&B Litter Picks</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="group-logo" src="group-logo.jpg" alt="Llangennech & Bryn Community Action Group"><div><strong>Llangennech & Bryn</strong><small>LITTER PICKING</small></div></div><button class="avatar" id="loginBtn">Sign in</button></header>
+<main>
+<section class="welcome"><p class="eyebrow">COMMUNITY ACTION</p><h1>A cleaner<br><em>Llangennech & Bryn.</em></h1><p>Record your litter pick, share the difference and see our community's work on the map.</p></section>
+<div class="notice"><span class="notice-dot"></span><span><strong>Preview version</strong> — reports are currently saved only on this device. Public sharing and secure volunteer accounts need the live database setup.</span></div>
+<nav class="tabs"><button class="tab active" data-page="map">Map</button><button class="tab" data-page="report">Report a pick</button><button class="tab" data-page="activity">Recent picks</button><button class="tab" data-page="impact">Our impact</button></nav>
+<section class="page active" id="page-map">
+ <div class="section-head"><div><p class="eyebrow">COMMUNITY MAP</p><h2>Litter picks across our area</h2></div><span class="pill" id="mapCount">0 reports</span></div>
+ <div id="map" role="application" aria-label="Map of litter pick reports"></div><p id="pinModeHint" class="pin-hint" hidden>Tap the map to drop a pin for your litter pick. Your chosen point will be added to the report.</p>
+ <p class="hint">Tap a marker to view a litter-pick report. New reports will appear here once submitted.</p>
+ <button class="primary wide" data-go="report">＋ Report a litter pick</button>
+</section>
+<section class="page" id="page-report">
+ <div class="section-head"><div><p class="eyebrow">VOLUNTEER REPORT</p><h2>Log your litter pick</h2></div></div>
+ <div class="private-card">
+ <p class="hint">Volunteer sign-in will be required before submitting reports in the live app.</p>
+ <label for="pickDate">Date of pick</label><input id="pickDate" type="date">
+ <label for="pickPlace">Location / area</label><input id="pickPlace" placeholder="e.g. Brynhyfryd, Llangennech">
+ <label for="pickBags">Bags collected</label><input id="pickBags" type="number" min="0" max="999" placeholder="Number of bags">
+ <label for="pickVolunteers">Number of volunteers</label><input id="pickVolunteers" type="number" min="1" max="99" placeholder="How many people took part?">
+ <label for="pickNotes">Notes (optional)</label><textarea id="pickNotes" placeholder="What did you tackle? Any issues to flag?"></textarea>
+ <label for="pickPhotos">Upload photographs</label><input id="pickPhotos" type="file" accept="image/*" multiple>
+ <div id="photoPreview" class="photo-preview"></div>
+ <div class="location-row"><button class="secondary" id="useLocation" type="button">◎ Use my current location</button><button class="secondary" id="choosePin" type="button">⌖ Choose on map</button><span id="locationStatus" class="hint">Use GPS or drop a pin on the map.</span></div>
+ <input type="hidden" id="pickLat"><input type="hidden" id="pickLng">
+ <button class="primary wide" id="submitPick" type="button">Submit litter-pick report</button>
+ </div>
+</section>
+<section class="page" id="page-activity">
+ <div class="section-head"><div><p class="eyebrow">COMMUNITY ACTIVITY</p><h2>Recent litter picks</h2></div></div><div id="reportsList" class="stack"></div>
+</section>
+<section class="page" id="page-impact">
+ <div class="section-head"><div><p class="eyebrow">OUR COLLECTIVE EFFORT</p><h2>Community impact</h2></div></div>
+ <div class="stats"><article><strong id="totalPicks">0</strong><span>Reported picks</span></article><article><strong id="totalBags">0</strong><span>Bags collected</span></article><article><strong id="totalVols">0</strong><span>Volunteer places</span></article></div>
+ <p class="body-copy">Every report helps build a picture of the time and effort local volunteers put into keeping Llangennech and Bryn clean.</p>
+</section>
+</main>
+<footer><img src="group-logo.jpg" alt="" class="footer-logo"><p><strong>Llangennech & Bryn Community Action Group</strong><br>Taking pride in our community, together.</p><small>Litter-picking app prototype</small></footer>
+<dialog id="loginModal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">VOLUNTEER ACCESS</p><h2>Volunteer sign-in</h2></div><button class="close">×</button></div><div class="modal-body"><p>In the live app, approved volunteers will sign in here before submitting litter-pick reports. Public visitors will still be able to view the map and published reports.</p><label>Email address</label><input type="email" placeholder="you@example.com"><p class="hint">Sign-in is a visual preview only and does not authenticate anyone yet.</p></div><div class="modal-actions"><button class="secondary">Close</button></div></form></dialog>
+<dialog id="reportModal"><form method="dialog"><div class="modal-head"><h2 id="reportTitle">Litter pick</h2><button class="close">×</button></div><div id="reportDetail" class="modal-body"></div><div class="modal-actions"><button class="secondary">Close</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script>
+</body></html>
